@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSP Interactive Practice | Austin Peace Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080f;--s1:#0c1220;--s2:#131c30;--s3:#1b2740;--s4:#243352;
+  --blue:#2d7ff9;--cyan:#00d4aa;--green:#22c55e;--gold:#eab308;--red:#ef4444;
+  --pink:#f472b6;--purple:#a78bfa;--orange:#f97316;--teal:#14b8a6;
+  --t:#e2e8f0;--td:#7c8db5;--tb:#f1f5f9;
+  --r:10px;
+  --ff:'Space Grotesk',sans-serif;--fm:'IBM Plex Mono',monospace;--fd:'Fraunces',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff);background:var(--bg);color:var(--t);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--blue);color:#fff}
+::-webkit-scrollbar{width:7px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--s3);border-radius:4px}
+
+.hero{position:relative;padding:50px 24px 40px;text-align:center;border-bottom:1px solid var(--s3);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 0%,rgba(0,212,170,.12),transparent 55%),radial-gradient(ellipse at 70% 100%,rgba(45,127,249,.1),transparent 50%);pointer-events:none}
+.hero h1{font-family:var(--fd);font-size:clamp(1.8rem,4.5vw,2.8rem);color:var(--tb);position:relative}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{color:var(--td);font-size:1rem;position:relative}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#000;font-weight:700;font-size:.68rem;padding:4px 14px;border-radius:20px;margin-bottom:14px;letter-spacing:1.5px;text-transform:uppercase;position:relative}
+
+nav.nb{position:sticky;top:0;z-index:100;background:rgba(5,8,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--s3);padding:0 20px;overflow-x:auto}
+nav.nb::-webkit-scrollbar{height:0}
+.ni{max-width:1200px;margin:0 auto;display:flex;gap:2px}
+.nb button{background:none;border:none;color:var(--td);font-family:var(--ff);font-size:.78rem;font-weight:600;padding:13px 14px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s}
+.nb button:hover{color:var(--t)}.nb button.a{color:var(--cyan);border-bottom-color:var(--cyan)}
+
+.ct{max-width:1200px;margin:0 auto;padding:0 20px}
+.sec{display:none;padding:36px 0 50px;animation:fu .35s ease}.sec.a{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.st{font-family:var(--fd);font-size:1.7rem;margin-bottom:6px;color:var(--tb)}
+.ss{color:var(--td);margin-bottom:28px;font-size:.92rem}
+
+.card{background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.ct2{font-weight:700;font-size:1rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ic{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+
+.info{border-radius:var(--r);padding:18px;margin-bottom:16px;font-size:.9rem;line-height:1.7}
+.info.blue{background:rgba(45,127,249,.08);border:1px solid rgba(45,127,249,.25)}
+.info.green{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25)}
+.info.gold{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.25)}
+.info.red{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
+.info strong{color:var(--tb)}
+.info code{background:rgba(0,212,170,.12);padding:1px 5px;border-radius:3px;font-family:var(--fm);font-size:.83rem;color:var(--cyan)}
+
+canvas{display:block;border-radius:var(--r);background:var(--s1);border:1px solid var(--s3)}
+
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:14px}
+.oi{background:var(--s2);border-radius:7px;padding:9px 12px;text-align:center}
+.oi .lb{font-size:.65rem;text-transform:uppercase;letter-spacing:.8px;color:var(--td);margin-bottom:3px}
+.oi .vl{font-family:var(--fm);font-size:1rem;font-weight:700}
+
+.cr{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+.cg{flex:1;min-width:150px}
+.cg label{display:block;font-size:.72rem;font-weight:600;color:var(--td);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.cg input[type=range]{width:100%;accent-color:var(--cyan)}
+.cg .vl{font-family:var(--fm);font-size:.85rem;color:var(--cyan);font-weight:600}
+input[type=text],input[type=number],select,textarea{background:var(--s2);border:1px solid var(--s3);color:var(--t);font-family:var(--fm);padding:8px 12px;border-radius:7px;font-size:.88rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+textarea{font-family:var(--fm);resize:vertical;min-height:60px}
+
+.btn{background:var(--blue);color:#fff;border:none;font-family:var(--ff);font-weight:600;font-size:.82rem;padding:9px 18px;border-radius:7px;cursor:pointer;transition:.2s}
+.btn:hover{opacity:.85;transform:translateY(-1px)}
+.btn-g{background:var(--green)}.btn-o{background:var(--gold);color:#000}.btn-r{background:var(--red)}.btn-c{background:var(--cyan);color:#000}.btn-p{background:var(--purple)}
+.btn-sm{padding:7px 12px;font-size:.78rem}
+
+.qc{background:var(--s1);border:1px solid var(--s3);border-radius:var(--r);padding:22px;margin-bottom:14px;transition:.3s}
+.qc.ok{border-color:var(--green)}.qc.no{border-color:var(--red)}
+.qn{font-size:.7rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.qt{font-size:.95rem;margin-bottom:12px;line-height:1.7}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.cb{background:var(--s2);border:1px solid var(--s3);color:var(--t);font-family:var(--ff);font-size:.87rem;padding:9px 12px;border-radius:7px;cursor:pointer;transition:.2s;text-align:left}
+.cb:hover{border-color:var(--blue);background:var(--s3)}
+.cb.rt{border-color:var(--green);background:rgba(34,197,94,.12);color:var(--green)}
+.cb.wg{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
+.fb{padding:10px 14px;border-radius:7px;font-size:.87rem;margin-top:8px;display:none;line-height:1.6}
+.fb.s{display:block}.fb.ok{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:var(--green)}.fb.no{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#fca5a5}
+
+.sb{background:var(--s2);border-radius:7px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.sb .sc{font-weight:700;font-size:.95rem}.sb .sc span{color:var(--cyan);font-family:var(--fm)}
+.pt{flex:1;min-width:100px;height:7px;background:var(--s3);border-radius:4px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:4px;transition:width .4s}
+
+.tabs{display:flex;gap:3px;margin-bottom:22px;flex-wrap:wrap}
+.tb{background:var(--s2);border:1px solid var(--s3);color:var(--td);font-family:var(--ff);font-weight:600;font-size:.78rem;padding:7px 14px;border-radius:7px;cursor:pointer;transition:.2s}
+.tb:hover{color:var(--t);border-color:var(--blue)}.tb.a{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tp{display:none;animation:fu .3s}.tp.a{display:block}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:768px){.two{grid-template-columns:1fr}.ch{grid-template-columns:1fr}}
+
+.scenario{background:linear-gradient(135deg,rgba(45,127,249,.06),rgba(0,212,170,.04));border:1px solid rgba(45,127,249,.2);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.scenario-title{font-weight:700;color:var(--cyan);font-size:.82rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+
+.eq{font-family:var(--fm);color:var(--cyan);background:var(--s2);display:inline-block;padding:4px 12px;border-radius:5px;margin:3px 0;font-size:.9rem}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.tag-r{background:rgba(239,68,68,.15);color:var(--red)}.tag-g{background:rgba(34,197,94,.12);color:var(--green)}.tag-b{background:rgba(45,127,249,.15);color:var(--blue)}.tag-o{background:rgba(249,115,22,.15);color:var(--orange)}.tag-p{background:rgba(167,139,250,.15);color:var(--purple)}
+
+footer{text-align:center;padding:36px 20px;color:var(--td);font-size:.8rem;border-top:1px solid var(--s3)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Austin Peace Academy</div>
+  <h1>CSP <em>Interactive Lab</em></h1>
+  <p>Data, Interpretation & Cybersecurity — Mr. Omar — 8th Grade</p>
+</header>
+
+<nav class="nb">
+  <div class="ni">
+    <button class="a" onclick="S('cyber')">🛡️ Cyber Lab</button>
+    <button onclick="S('cipher')">🔐 Caesar Cipher</button>
+    <button onclick="S('phish')">🎣 Phishing Detector</button>
+    <button onclick="S('data')">📊 Data Explorer</button>
+    <button onclick="S('graphs')">📈 Graph Detective</button>
+    <button onclick="S('pii')">🔒 Privacy & PII</button>
+    <button onclick="S('quiz')">✏️ Practice Quiz</button>
+  </div>
+</nav>
+
+<div class="ct">
+
+<!-- ══════════════════════════════════════ -->
+<!-- CYBER LAB                             -->
+<!-- ══════════════════════════════════════ -->
+<div class="sec a" id="sec-cyber">
+<h2 class="st">🛡️ Cybersecurity Threat Simulator</h2>
+<p class="ss">Explore how different threats attack systems and which defenses stop them. Click threats to simulate attacks.</p>
+
+<div class="two">
+<div>
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(239,68,68,.15);color:var(--red)">⚠</div> Threat Simulator</div>
+    <p style="font-size:.88rem;margin-bottom:14px;">Select a threat to see how it works, what it targets, and which CIA Triad goal it violates.</p>
+    <div style="display:grid;gap:8px;" id="threatBtns">
+      <button class="btn btn-r" style="text-align:left" onclick="simThreat(0)">🦠 Malware Attack</button>
+      <button class="btn" style="background:var(--orange);color:#000;text-align:left" onclick="simThreat(1)">🎣 Phishing Attack</button>
+      <button class="btn btn-p" style="text-align:left" onclick="simThreat(2)">🗣️ Social Engineering</button>
+      <button class="btn btn-c" style="text-align:left" onclick="simThreat(3)">🔑 Password Attack</button>
+      <button class="btn" style="background:var(--pink);color:#000;text-align:left" onclick="simThreat(4)">💥 DDoS Attack</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct2">🔺 CIA Triad Live Status</div>
+    <canvas id="ciaCanvas" width="500" height="260"></canvas>
+  </div>
+</div>
+
+<div>
+  <div class="card" id="threatDetail">
+    <div class="ct2"><div class="ic" style="background:rgba(0,212,170,.15);color:var(--cyan)">i</div> Threat Analysis</div>
+    <p style="color:var(--td);font-size:.9rem;">← Select a threat to begin the simulation.</p>
+  </div>
+
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(34,197,94,.15);color:var(--green)">✓</div> Defense Builder</div>
+    <p style="font-size:.85rem;margin-bottom:10px;">Toggle defenses ON/OFF to see how they protect against the current threat:</p>
+    <div id="defenseToggles"></div>
+    <div id="defenseResult" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-title">🏫 Real-World Scenario</div>
+    <div id="cyberScenario"><p>Select a threat above to see a real-world scenario.</p></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CAESAR CIPHER                         -->
+<!-- ══════════════════════════════════════ -->
+<div class="sec" id="sec-cipher">
+<h2 class="st">🔐 Caesar Cipher Machine</h2>
+<p class="ss">Encrypt and decrypt messages interactively. Watch each letter shift in real time.</p>
+
+<div class="two">
+<div>
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(0,212,170,.15);color:var(--cyan)">⟳</div> Cipher Controls</div>
+    <div class="cr">
+      <div class="cg">
+        <label>Mode</label>
+        <select id="cMode" onchange="runCipher()"><option value="enc">Encrypt</option><option value="dec">Decrypt</option></select>
+      </div>
+      <div class="cg">
+        <label>Shift Key <span class="vl" id="cShiftV">3</span></label>
+        <input type="range" id="cShift" min="1" max="25" value="3" oninput="runCipher()">
+      </div>
+    </div>
+    <div class="cg" style="margin-bottom:14px">
+      <label>Input Message</label>
+      <textarea id="cInput" oninput="runCipher()" placeholder="Type your message here...">HELLO WORLD</textarea>
+    </div>
+    <div class="cg">
+      <label>Output</label>
+      <div id="cOutput" style="background:var(--s2);border:1px solid var(--s3);border-radius:7px;padding:12px;font-family:var(--fm);font-size:1.05rem;min-height:50px;color:var(--cyan);letter-spacing:2px;word-break:break-all"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct2">📋 Letter-by-Letter Breakdown</div>
+    <div id="cBreakdown" style="overflow-x:auto"></div>
+  </div>
+</div>
+
+<div>
+  <div class="card">
+    <div class="ct2">🔤 Shifted Alphabet Visualizer</div>
+    <canvas id="cAlphCanvas" width="500" height="300"></canvas>
+  </div>
+
+  <div class="card">
+    <div class="ct2">🧩 Cipher Challenge</div>
+    <p id="cChQ" style="margin-bottom:10px;font-size:.92rem;"></p>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <input type="text" id="cChAns" placeholder="Your answer..." style="flex:1">
+      <button class="btn btn-sm" onclick="checkCipherCh()">Check</button>
+      <button class="btn btn-sm btn-o" onclick="newCipherCh()">New</button>
+    </div>
+    <div class="fb" id="cChFb"></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-title">🏛️ Historical Context</div>
+    <p style="font-size:.88rem;">Julius Caesar used a shift of 3 to communicate with his generals during military campaigns around 50 BC. If an enemy intercepted the message, they would see gibberish. While primitive by today's standards, it was effective in an era when most people couldn't read at all. Modern encryption like AES-256 uses keys with 2<sup>256</sup> possible combinations — more than atoms in the universe!</p>
+  </div>
+</div>
+</div>
+
+<div class="card">
+  <div class="ct2">🔓 Brute Force Cracker (Try All 25 Shifts)</div>
+  <p style="font-size:.88rem;margin-bottom:10px;">Paste encrypted text below to see all 25 possible decryptions. This shows why the Caesar cipher is NOT secure!</p>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <input type="text" id="bfInput" placeholder="Paste ciphertext..." style="flex:1">
+    <button class="btn btn-r" onclick="bruteForce()">Crack It!</button>
+  </div>
+  <div id="bfResults" style="max-height:300px;overflow-y:auto;"></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PHISHING DETECTOR                     -->
+<!-- ══════════════════════════════════════ -->
+<div class="sec" id="sec-phish">
+<h2 class="st">🎣 Phishing Email Detector</h2>
+<p class="ss">Can you spot the fake? Analyze emails and identify red flags. Real-world training for digital safety.</p>
+
+<div class="sb">
+  <div class="sc">Score: <span id="phScore">0</span> / <span id="phTotal">0</span></div>
+  <div class="pt"><div class="pf" id="phProg" style="width:0%"></div></div>
+  <button class="btn btn-sm btn-o" onclick="newPhish()">Next Email</button>
+</div>
+
+<div class="two">
+<div>
+  <div class="card" id="emailCard">
+    <div style="background:var(--s2);border-radius:7px;padding:16px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong id="emailFrom" style="color:var(--tb)"></strong>
+        <span id="emailDate" style="color:var(--td);font-size:.8rem"></span>
+      </div>
+      <div style="font-size:.8rem;color:var(--td);margin-bottom:4px">To: <span id="emailTo"></span></div>
+      <div style="font-weight:700;font-size:1rem;color:var(--tb);margin-bottom:12px" id="emailSubject"></div>
+      <div id="emailBody" style="font-size:.9rem;line-height:1.7;"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-g" onclick="judgeEmail(true)" style="flex:1">✅ Legitimate</button>
+      <button class="btn btn-r" onclick="judgeEmail(false)" style="flex:1">🚨 Phishing!</button>
+    </div>
+    <div class="fb" id="phFb"></div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <div class="ct2">🔍 Red Flag Checklist</div>
+    <div class="info gold">
+      <p>Look for these warning signs:</p>
+      <ul style="padding-left:18px;margin-top:6px;font-size:.88rem;">
+        <li><strong>Urgency/threats:</strong> "Act NOW or lose access!"</li>
+        <li><strong>Generic greeting:</strong> "Dear User" instead of your name</li>
+        <li><strong>Suspicious sender:</strong> misspelled domain, random email</li>
+        <li><strong>Spelling/grammar errors</strong></li>
+        <li><strong>Suspicious links:</strong> hover to check the real URL</li>
+        <li><strong>Asks for password or personal info</strong></li>
+        <li><strong>Too good to be true:</strong> "You won $10,000!"</li>
+        <li><strong>Unexpected attachment</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct2">📊 Your Detection Stats</div>
+    <div class="op" id="phStats">
+      <div class="oi"><div class="lb">Analyzed</div><div class="vl" style="color:var(--blue)" id="phS1">0</div></div>
+      <div class="oi"><div class="lb">Correct</div><div class="vl" style="color:var(--green)" id="phS2">0</div></div>
+      <div class="oi"><div class="lb">Missed Phish</div><div class="vl" style="color:var(--red)" id="phS3">0</div></div>
+      <div class="oi"><div class="lb">Accuracy</div><div class="vl" style="color:var(--cyan)" id="phS4">--</div></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- DATA EXPLORER                         -->
+<!-- ══════════════════════════════════════ -->
+<div class="sec" id="sec-data">
+<h2 class="st">📊 Data Collection & Analysis Lab</h2>
+<p class="ss">Explore how lists and dictionaries work, clean messy data, and compute statistics interactively.</p>
+
+<div class="tabs">
+  <button class="tb a" onclick="sTab('dt','d1',this)">Lists & Dicts</button>
+  <button class="tb" onclick="sTab('dt','d2',this)">Data Cleaning</button>
+  <button class="tb" onclick="sTab('dt','d3',this)">Statistics</button>
+  <button class="tb" onclick="sTab('dt','d4',this)">Metadata</button>
+</div>
+
+<div class="tp a" id="d1">
+<div class="two">
+<div>
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(45,127,249,.15);color:var(--blue)">[]</div> Interactive List Builder</div>
+    <p style="font-size:.85rem;margin-bottom:10px;">Add items to a Python list and see the code update in real time.</p>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input type="text" id="listInput" placeholder="Add a value..." style="flex:1">
+      <button class="btn btn-sm" onclick="addToList()">Add</button>
+      <button class="btn btn-sm btn-r" onclick="clearList()">Clear</button>
+    </div>
+    <div style="background:var(--s2);border-radius:7px;padding:12px;font-family:var(--fm);font-size:.85rem;margin-bottom:10px">
+      <span style="color:var(--td)">my_list = </span><span id="listDisplay" style="color:var(--cyan)">[]</span>
+    </div>
+    <div class="op" id="listStats"></div>
+  </div>
+
+  <div class="info blue">
+    <strong>📘 When to use a List:</strong> When you have ordered data — quiz scores, daily steps, a sequence of events. Access items by index: <code>my_list[0]</code> gives the first item.
+  </div>
+</div>
+<div>
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(167,139,250,.15);color:var(--purple)">{}</div> Interactive Dictionary Builder</div>
+    <p style="font-size:.85rem;margin-bottom:10px;">Add key-value pairs to a Python dictionary.</p>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input type="text" id="dictKey" placeholder="Key..." style="flex:1">
+      <input type="text" id="dictVal" placeholder="Value..." style="flex:1">
+      <button class="btn btn-sm btn-p" onclick="addToDict()">Add</button>
+    </div>
+    <div style="background:var(--s2);border-radius:7px;padding:12px;font-family:var(--fm);font-size:.85rem;margin-bottom:10px;max-height:200px;overflow-y:auto" id="dictDisplay">
+      <span style="color:var(--td)">my_dict = </span><span style="color:var(--purple)">{}</span>
+    </div>
+    <button class="btn btn-sm btn-r" onclick="clearDict()">Clear</button>
+  </div>
+
+  <div class="info" style="background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.25)">
+    <strong>📘 When to use a Dictionary:</strong> When you need key→value lookups — student→grade, snack→count, city→population. Access by key: <code>my_dict["Pizza"]</code>
+  </div>
+</div>
+</div>
+
+<div class="card">
+  <div class="ct2">🧮 Frequency Counter Simulator</div>
+  <p style="font-size:.88rem;margin-bottom:10px;">Enter comma-separated items to count how often each appears (like the snack survey example).</p>
+  <div style="display:flex;gap:8px;margin-bottom:10px">
+    <input type="text" id="freqInput" value="Pizza, Burger, Pizza, Salad, Pizza, Burger, Salad, Tacos" style="flex:1">
+    <button class="btn btn-c" onclick="runFreq()">Count!</button>
+  </div>
+  <div class="two">
+    <div style="background:var(--s2);border-radius:7px;padding:12px;font-family:var(--fm);font-size:.85rem" id="freqCode"></div>
+    <div id="freqResult"></div>
+  </div>
+</div>
+</div>
+
+<div class="tp" id="d2">
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(234,179,8,.15);color:var(--gold)">🧹</div> Data Cleaning Simulator</div>
+    <p style="font-size:.88rem;margin-bottom:10px;">See messy real-world data get cleaned step by step. Click each cleaning operation to apply it.</p>
+    <div style="background:var(--s2);border-radius:7px;padding:14px;font-family:var(--fm);font-size:.85rem;margin-bottom:14px;line-height:2" id="cleanData"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      <button class="btn btn-sm btn-o" onclick="cleanStep(1)">1. Strip whitespace</button>
+      <button class="btn btn-sm btn-o" onclick="cleanStep(2)">2. Fix capitalization</button>
+      <button class="btn btn-sm btn-o" onclick="cleanStep(3)">3. Remove blanks</button>
+      <button class="btn btn-sm btn-o" onclick="cleanStep(4)">4. Remove duplicates</button>
+      <button class="btn btn-sm btn-r" onclick="resetClean()">Reset</button>
+    </div>
+    <div class="fb" id="cleanFb"></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-title">🏥 Real-World Scenario: Hospital Records</div>
+    <p style="font-size:.88rem;">A hospital database has patient city entries like: "austin", "AUSTIN ", " Austin", "Autin" (typo), "". Without cleaning, a report would show 5 different "cities" instead of 1. This could affect which patients get follow-up calls, how resources are allocated, and whether the hospital meets regulatory requirements. <strong>Cleaning matters!</strong></p>
+  </div>
+</div>
+
+<div class="tp" id="d3">
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(34,197,94,.15);color:var(--green)">Σ</div> Statistics Calculator</div>
+    <p style="font-size:.88rem;margin-bottom:10px;">Enter numbers (comma-separated) to compute statistics like a data scientist.</p>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <input type="text" id="statInput" value="85, 92, 78, 95, 88, 72, 91, 84" style="flex:1">
+      <button class="btn btn-g" onclick="calcStats()">Calculate</button>
+    </div>
+    <div class="op" id="statResults"></div>
+    <div style="margin-top:14px;background:var(--s2);border-radius:7px;padding:12px;font-family:var(--fm);font-size:.82rem" id="statCode"></div>
+  </div>
+</div>
+
+<div class="tp" id="d4">
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(20,184,166,.15);color:var(--teal)">📎</div> Metadata Explorer</div>
+    <p style="font-size:.88rem;margin-bottom:14px;">Select a file type to see what metadata is hidden inside it.</p>
+    <div class="cr">
+      <div class="cg"><label>File Type</label>
+        <select id="metaType" onchange="showMeta()">
+          <option value="photo">📸 Digital Photo</option>
+          <option value="doc">📄 Word Document</option>
+          <option value="music">🎵 Music File</option>
+          <option value="email">📧 Email</option>
+          <option value="website">🌐 Website Visit</option>
+        </select>
+      </div>
+    </div>
+    <div class="two">
+      <div><strong style="color:var(--teal)">Data (the content):</strong><div id="metaData" style="margin-top:8px;background:var(--s2);border-radius:7px;padding:14px;font-size:.88rem;"></div></div>
+      <div><strong style="color:var(--gold)">Metadata (data about the data):</strong><div id="metaMeta" style="margin-top:8px;background:var(--s2);border-radius:7px;padding:14px;font-size:.88rem;"></div></div>
+    </div>
+  </div>
+  <div class="info red">
+    <strong>⚠️ Privacy Risk:</strong> Metadata can reveal more than you think! A photo's metadata can show exactly where and when it was taken. Even if you blur faces, the GPS coordinates in metadata could identify the location. Always strip metadata before sharing sensitive files.
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- GRAPH DETECTIVE                       -->
+<!-- ══════════════════════════════════════ -->
+<div class="sec" id="sec-graphs">
+<h2 class="st">📈 Graph Detective Lab</h2>
+<p class="ss">Spot misleading graphs, understand correlation vs causation, and practice data interpretation.</p>
+
+<div class="tabs">
+  <button class="tb a" onclick="sTab('gt','g1',this)">Misleading Graphs</button>
+  <button class="tb" onclick="sTab('gt','g2',this)">Correlation vs Causation</button>
+  <button class="tb" onclick="sTab('gt','g3',this)">CER Writer</button>
+</div>
+
+<div class="tp a" id="g1">
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(239,68,68,.15);color:var(--red)">🔍</div> Truncated Axis Simulator</div>
+    <p style="font-size:.88rem;margin-bottom:14px;">Drag the Y-axis minimum to see how changing the baseline makes the same data look dramatically different.</p>
+    <div class="cr">
+      <div class="cg"><label>Y-Axis Start <span class="vl" id="yMinV">0</span></label>
+        <input type="range" id="yMinSlider" min="0" max="90" value="0" oninput="drawMislead()">
+      </div>
+    </div>
+    <canvas id="misleadCanvas" width="1100" height="350"></canvas>
+    <div class="fb s" id="misleadFb" style="background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.25);color:var(--gold);margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="ct2">🕵️ Spot the Trick (Practice)</div>
+    <div id="trickQ"></div>
+  </div>
+</div>
+
+<div class="tp" id="g2">
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(167,139,250,.15);color:var(--purple)">↔</div> Correlation vs Causation Sorter</div>
+    <p style="font-size:.88rem;margin-bottom:14px;">For each statement, decide: Is this correlation or causation?</p>
+    <div id="ccCards"></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-title">🍦 Classic Example: Ice Cream & Drownings</div>
+    <p style="font-size:.88rem;">Both ice cream sales and drowning incidents increase during summer. Does ice cream cause drowning? <strong>No!</strong> The confounding variable is <strong>hot weather</strong> — it independently causes both more ice cream eating and more swimming (which leads to more drowning risk). This is why "correlation ≠ causation" is one of the most important rules in data science.</p>
+  </div>
+</div>
+
+<div class="tp" id="g3">
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(0,212,170,.15);color:var(--cyan)">✍</div> CER Caption Writer</div>
+    <p style="font-size:.88rem;margin-bottom:10px;">Practice writing Claim-Evidence-Reasoning captions for graphs. Here's a dataset:</p>
+    <canvas id="cerCanvas" width="1100" height="300"></canvas>
+    <div style="margin-top:14px">
+      <div class="cg" style="margin-bottom:8px"><label>Your Claim (what the graph shows)</label><textarea id="cerC" placeholder="The data shows that..."></textarea></div>
+      <div class="cg" style="margin-bottom:8px"><label>Your Evidence (cite 2+ numbers)</label><textarea id="cerE" placeholder="For example, at x = ... the value is ..."></textarea></div>
+      <div class="cg" style="margin-bottom:8px"><label>Your Reasoning (why + limitations)</label><textarea id="cerR" placeholder="This suggests... however, we cannot claim causation because..."></textarea></div>
+      <button class="btn btn-c" onclick="checkCER()">Check My CER</button>
+      <div class="fb" id="cerFb"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PRIVACY & PII                         -->
+<!-- ══════════════════════════════════════ -->
+<div class="sec" id="sec-pii">
+<h2 class="st">🔒 Privacy & PII Lab</h2>
+<p class="ss">Learn to identify personally identifiable information and understand privacy risks.</p>
+
+<div class="two">
+<div>
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(239,68,68,.15);color:var(--red)">🆔</div> PII Classifier</div>
+    <p style="font-size:.88rem;margin-bottom:14px;">Classify each item: Is it PII, Not PII, or Depends on context?</p>
+    <div id="piiCards"></div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <div class="ct2"><div class="ic" style="background:rgba(239,68,68,.15);color:var(--red)">⚡</div> Data Breach Scenario</div>
+    <p style="font-size:.88rem;margin-bottom:10px;">A company database was leaked. Based on the info below, rate the risk level.</p>
+    <div id="breachScenario"></div>
+  </div>
+
+  <div class="card">
+    <div class="ct2">📋 Responsible Data Rules</div>
+    <div class="info green">
+      <strong>Before collecting:</strong> Purpose → Minimize → Consent<br>
+      <strong>After collecting:</strong> Protect → Aggregate → Cite source<br><br>
+      <strong>Key principle:</strong> Collect only what you need. Share summaries (aggregates), not individual records. Always get permission.
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PRACTICE QUIZ                         -->
+<!-- ══════════════════════════════════════ -->
+<div class="sec" id="sec-quiz">
+<h2 class="st">✏️ Comprehensive Practice Quiz</h2>
+<p class="ss">Test your knowledge across all topics: cybersecurity, data, privacy, and interpretation.</p>
+
+<div class="sb">
+  <div class="sc">Score: <span id="qzSc">0</span> / <span id="qzTot">0</span></div>
+  <div class="pt"><div class="pf" id="qzPr" style="width:0%"></div></div>
+  <button class="btn btn-sm btn-o" onclick="buildQuiz()">Reset</button>
+</div>
+
+<div class="tabs">
+  <button class="tb a" onclick="sTab('qz','q1',this)">Cybersecurity</button>
+  <button class="tb" onclick="sTab('qz','q2',this)">Data & Collections</button>
+  <button class="tb" onclick="sTab('qz','q3',this)">Interpretation</button>
+  <button class="tb" onclick="sTab('qz','q4',this)">Privacy</button>
+</div>
+<div class="tp a" id="q1"><div id="qz-cyber"></div></div>
+<div class="tp" id="q2"><div id="qz-data"></div></div>
+<div class="tp" id="q3"><div id="qz-interp"></div></div>
+<div class="tp" id="q4"><div id="qz-priv"></div></div>
+</div>
+
+</div>
+
+<footer>Mr. Omar — Austin Peace Academy — 8th Grade Python + Intro to AP CSP</footer>
+
+<script>
+// ── NAV ──
+function S(id){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('a'));document.getElementById('sec-'+id).classList.add('a');document.querySelectorAll('.nb button').forEach(b=>b.classList.remove('a'));event.target.classList.add('a')}
+function sTab(g,id,btn){const p=btn.closest('.sec')||document;p.querySelectorAll('.tp').forEach(t=>{if(t.id.startsWith(g.replace('Tab',''))){}});document.querySelectorAll('.tp').forEach(t=>{if(t.id===id)t.classList.add('a');else if(t.id.charAt(0)===id.charAt(0)&&t.id.length===2)t.classList.remove('a')});btn.parentElement.querySelectorAll('.tb').forEach(b=>b.classList.remove('a'));btn.classList.add('a')}
+
+// ══════════════════════════════════════
+// CYBER LAB
+// ══════════════════════════════════════
+const threats=[
+  {name:'Malware',icon:'🦠',cia:['Confidentiality','Integrity'],color:'#ef4444',
+   desc:'<strong>Malware</strong> (malicious software) includes viruses, worms, ransomware, and spyware. It can steal data, encrypt your files for ransom, or spy on everything you type.',
+   how:'Installed via infected downloads, email attachments, or malicious websites. Can spread across networks automatically (worms).',
+   types:['Virus — attaches to files, spreads when opened','Worm — self-replicating, no click needed','Ransomware — locks files, demands payment','Spyware — secretly monitors your activity'],
+   scenario:'In 2017, the <strong>WannaCry</strong> ransomware hit 200,000+ computers in 150 countries. Hospitals couldn\'t access patient records. The UK\'s National Health Service had to cancel thousands of appointments. Attackers demanded Bitcoin payment to unlock files.',
+   defenses:['Antivirus software','Don\'t download from unknown sources','Keep software updated','Use a firewall']},
+  {name:'Phishing',icon:'🎣',cia:['Confidentiality'],color:'#f97316',
+   desc:'<strong>Phishing</strong> uses fake emails, texts, or websites to trick you into revealing passwords, credit card numbers, or other personal information.',
+   how:'Attackers create convincing copies of legitimate emails/websites. They use urgency ("Act NOW!"), fear ("Your account will be deleted"), or rewards ("You won $10,000!").',
+   types:['Email phishing — fake emails from "banks" or "tech support"','Spear phishing — targeted at specific individuals','Smishing — phishing via text messages','Vishing — phishing via phone calls'],
+   scenario:'A school district received emails appearing to be from their superintendent asking teachers to update their direct deposit information. 12 teachers entered their banking details on a fake site. Their paychecks were redirected to the attacker\'s account.',
+   defenses:['Check sender email carefully','Never click suspicious links','Verify requests through official channels','Look for spelling/grammar errors']},
+  {name:'Social Engineering',icon:'🗣️',cia:['Confidentiality','Integrity'],color:'#a78bfa',
+   desc:'<strong>Social engineering</strong> manipulates <em>people</em> (not computers) into giving up confidential information. It exploits trust, fear, and urgency.',
+   how:'Attackers pretend to be someone trustworthy (IT support, a teacher, a friend) and ask for sensitive information or access.',
+   types:['Pretexting — creating a fake scenario','Baiting — leaving infected USB drives in public','Tailgating — following someone through a locked door','Quid pro quo — offering something in exchange for info'],
+   scenario:'An attacker called a company pretending to be from IT: "We\'re doing an emergency security update. I need your login credentials to apply the patch." 3 out of 10 employees gave their passwords. The attacker accessed financial records within minutes.',
+   defenses:['Never share passwords with anyone','Verify identity through official channels','Be skeptical of unsolicited requests','Report suspicious contacts']},
+  {name:'Password Attack',icon:'🔑',cia:['Confidentiality'],color:'#22d3ee',
+   desc:'<strong>Password attacks</strong> try to guess, crack, or steal your passwords to gain unauthorized access to your accounts.',
+   how:'Using software that tries millions of combinations (brute force), common passwords (dictionary attack), or passwords leaked from other breaches (credential stuffing).',
+   types:['Brute force — try every combination','Dictionary attack — try common words','Credential stuffing — use leaked passwords','Keylogger — record your keystrokes'],
+   scenario:'The password "123456" can be cracked <strong>instantly</strong>. "MyDog$Buddy" takes about 3 years. "T!g3r&Pr1nc3ss#2025" would take centuries. In 2024, a data breach revealed that 23% of users still use "password" or "123456".',
+   defenses:['Use 12+ character passwords','Mix uppercase, lowercase, numbers, symbols','Use unique passwords for each account','Enable two-factor authentication (2FA)']},
+  {name:'DDoS',icon:'💥',cia:['Availability'],color:'#f472b6',
+   desc:'A <strong>DDoS (Distributed Denial of Service)</strong> attack floods a website with so much fake traffic that real users can\'t access it.',
+   how:'Attackers use thousands of compromised computers (a "botnet") to send millions of requests simultaneously, overwhelming the server.',
+   types:['Volume-based — flood bandwidth','Protocol attacks — exploit network protocols','Application-layer — target specific web pages'],
+   scenario:'In 2016, the Dyn DNS DDoS attack took down Twitter, Netflix, Reddit, and Spotify for hours. The attack used a botnet of hacked IoT devices (cameras, routers) generating 1.2 Tbps of traffic — enough to stream 300,000 HD movies simultaneously.',
+   defenses:['Firewalls and traffic filtering','DDoS mitigation services','Network monitoring','Rate limiting']}
+];
+
+let ciaState={C:100,I:100,A:100};
+const defenses=['Antivirus','Strong Passwords','2FA','Firewall','Software Updates','Email Filtering','Security Training','Encryption'];
+let activeDefenses=new Set();
+let currentThreat=-1;
+
+function simThreat(i){
+  currentThreat=i;
+  const t=threats[i];
+  ciaState={C:100,I:100,A:100};
+  if(t.cia.includes('Confidentiality'))ciaState.C=Math.max(15,Math.random()*40);
+  if(t.cia.includes('Integrity'))ciaState.I=Math.max(15,Math.random()*40);
+  if(t.cia.includes('Availability'))ciaState.A=Math.max(15,Math.random()*40);
+  drawCIA();
+
+  let html=`<div class="ct2" style="color:${t.color}">${t.icon} ${t.name} Attack</div>
+    <p style="margin-bottom:10px;font-size:.9rem;">${t.desc}</p>
+    <div class="info blue"><strong>How it works:</strong> ${t.how}</div>
+    <div style="margin-bottom:10px"><strong>Types:</strong><ul style="padding-left:18px;font-size:.85rem;margin-top:4px">${t.types.map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+    <div><strong>CIA Triad violated:</strong> ${t.cia.map(c=>`<span class="tag tag-r">${c}</span>`).join(' ')}</div>`;
+  document.getElementById('threatDetail').innerHTML=html;
+  document.getElementById('cyberScenario').innerHTML='<p style="font-size:.88rem;">'+t.scenario+'</p>';
+  buildDefenseToggles();
+}
+
+function buildDefenseToggles(){
+  activeDefenses.clear();
+  const t=threats[currentThreat];
+  let html='';
+  defenses.forEach((d,i)=>{
+    const effective=t.defenses.some(td=>td.toLowerCase().includes(d.toLowerCase().split(' ')[0]));
+    html+=`<label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:.88rem;cursor:pointer">
+      <input type="checkbox" onchange="toggleDefense('${d}',this.checked)" style="accent-color:var(--green);width:16px;height:16px">
+      ${d} ${effective?'<span class="tag tag-g">effective</span>':''}
+    </label>`;
+  });
+  document.getElementById('defenseToggles').innerHTML=html;
+  document.getElementById('defenseResult').innerHTML='';
+}
+
+function toggleDefense(d,on){
+  if(on)activeDefenses.add(d);else activeDefenses.delete(d);
+  const t=threats[currentThreat];
+  let blocked=0;
+  t.defenses.forEach(td=>{
+    defenses.forEach(d2=>{if(activeDefenses.has(d2)&&td.toLowerCase().includes(d2.toLowerCase().split(' ')[0]))blocked++});
+  });
+  const pct=Math.min(100,Math.round(blocked/t.defenses.length*100));
+  const c=pct>=75?'var(--green)':pct>=40?'var(--gold)':'var(--red)';
+  document.getElementById('defenseResult').innerHTML=`<div style="background:var(--s2);border-radius:7px;padding:10px;text-align:center">
+    <div style="font-size:.75rem;color:var(--td);text-transform:uppercase;letter-spacing:1px">Protection Level</div>
+    <div style="font-family:var(--fm);font-size:1.8rem;font-weight:700;color:${c}">${pct}%</div>
+  </div>`;
+  // Update CIA
+  const recovery=pct/100;
+  ciaState.C=t.cia.includes('Confidentiality')?15+85*recovery:100;
+  ciaState.I=t.cia.includes('Integrity')?15+85*recovery:100;
+  ciaState.A=t.cia.includes('Availability')?15+85*recovery:100;
+  drawCIA();
+}
+
+function drawCIA(){
+  const c=document.getElementById('ciaCanvas'),x=c.getContext('2d'),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  const bars=[{l:'Confidentiality',v:ciaState.C,col:'#2d7ff9'},{l:'Integrity',v:ciaState.I,col:'#22c55e'},{l:'Availability',v:ciaState.A,col:'#ef4444'}];
+  const bw=100,gap=50,startX=(W-3*bw-2*gap)/2;
+  bars.forEach((b,i)=>{
+    const bx=startX+i*(bw+gap),maxH=H-60;
+    x.fillStyle='#1b2740';x.fillRect(bx,20,bw,maxH);
+    const h=b.v/100*maxH;
+    const g=x.createLinearGradient(0,20+maxH-h,0,20+maxH);
+    g.addColorStop(0,b.col);g.addColorStop(1,b.col+'66');
+    x.fillStyle=g;x.fillRect(bx,20+maxH-h,bw,h);
+    x.fillStyle=b.v>50?'#e2e8f0':'#ef4444';x.font='bold 18px "Space Grotesk"';x.textAlign='center';
+    x.fillText(Math.round(b.v)+'%',bx+bw/2,20+maxH-h-8);
+    x.fillStyle='#94a3b8';x.font='12px "Space Grotesk"';x.fillText(b.l,bx+bw/2,H-10);
+  });
+}
+
+// ══════════════════════════════════════
+// CAESAR CIPHER
+// ══════════════════════════════════════
+function runCipher(){
+  const mode=document.getElementById('cMode').value;
+  const shift=parseInt(document.getElementById('cShift').value);
+  const input=document.getElementById('cInput').value.toUpperCase();
+  document.getElementById('cShiftV').textContent=shift;
+  let out='',rows='';
+  for(let ch of input){
+    if(ch>='A'&&ch<='Z'){
+      const code=ch.charCodeAt(0)-65;
+      const shifted=mode==='enc'?(code+shift)%26:(code-shift+26)%26;
+      const newCh=String.fromCharCode(shifted+65);
+      out+=newCh;
+      rows+=`<td style="padding:4px 8px;text-align:center;border:1px solid var(--s3)">
+        <div style="color:var(--td);font-size:.75rem">${ch} (${code+1})</div>
+        <div style="color:var(--cyan);font-size:.7rem">${mode==='enc'?'+':'-'}${shift}=${shifted+1}</div>
+        <div style="font-weight:700;color:${mode==='enc'?'var(--red)':'var(--green)'}">${newCh}</div>
+      </td>`;
+    } else {out+=ch;rows+=`<td style="padding:4px 8px;text-align:center;border:1px solid var(--s3);color:var(--td)">${ch}</td>`}
+  }
+  document.getElementById('cOutput').textContent=out;
+  document.getElementById('cBreakdown').innerHTML=`<table style="width:100%;border-collapse:collapse;font-family:var(--fm);font-size:.82rem"><tr>${rows}</tr></table>`;
+  drawAlphabet(shift,mode);
+}
+
+function drawAlphabet(shift,mode){
+  const c=document.getElementById('cAlphCanvas'),x=c.getContext('2d'),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  const cols=13,rows=2,cw=W/cols,ch2=40;
+  for(let i=0;i<26;i++){
+    const col=i%cols,row=Math.floor(i/cols);
+    const px=col*cw+5,py=row*(ch2*2+30)+20;
+    const shifted=mode==='enc'?(i+shift)%26:(i-shift+26)%26;
+    // Original
+    x.fillStyle='#1b2740';x.fillRect(px,py,cw-10,ch2);
+    x.fillStyle='#e2e8f0';x.font='bold 14px "IBM Plex Mono"';x.textAlign='center';
+    x.fillText(String.fromCharCode(65+i),px+(cw-10)/2,py+26);
+    // Arrow
+    x.fillStyle='#475569';x.font='10px "Space Grotesk"';x.fillText('↓',px+(cw-10)/2,py+ch2+12);
+    // Shifted
+    x.fillStyle='rgba(0,212,170,.15)';x.fillRect(px,py+ch2+18,cw-10,ch2);
+    x.fillStyle='#00d4aa';x.font='bold 14px "IBM Plex Mono"';
+    x.fillText(String.fromCharCode(65+shifted),px+(cw-10)/2,py+ch2+18+26);
+  }
+}
+
+let cipherChData={};
+function newCipherCh(){
+  const words=['PEACE','AUSTIN','SECURE','PYTHON','SAFETY','HIDDEN','SECRET','ENCODE','SHIELD','DEFEND'];
+  const w=words[Math.floor(Math.random()*words.length)];
+  const s=Math.floor(Math.random()*20)+3;
+  const enc=Math.random()>.5;
+  if(enc){
+    let ct='';for(let c of w)ct+=String.fromCharCode((c.charCodeAt(0)-65+s)%26+65);
+    cipherChData={q:`Decrypt <span class="eq">${ct}</span> with shift = ${s}`,ans:w};
+  } else {
+    let ct='';for(let c of w)ct+=String.fromCharCode((c.charCodeAt(0)-65+s)%26+65);
+    cipherChData={q:`Encrypt <span class="eq">${w}</span> with shift = ${s}`,ans:ct};
+  }
+  document.getElementById('cChQ').innerHTML=cipherChData.q;
+  document.getElementById('cChAns').value='';
+  document.getElementById('cChFb').className='fb';
+}
+function checkCipherCh(){
+  const a=document.getElementById('cChAns').value.trim().toUpperCase();
+  const fb=document.getElementById('cChFb');
+  fb.className='fb s '+(a===cipherChData.ans?'ok':'no');
+  fb.innerHTML=a===cipherChData.ans?'✅ Correct!':'❌ Answer: <strong>'+cipherChData.ans+'</strong>';
+}
+function bruteForce(){
+  const input=document.getElementById('bfInput').value.toUpperCase();
+  let html='';
+  for(let s=1;s<=25;s++){
+    let out='';
+    for(let ch of input){
+      if(ch>='A'&&ch<='Z')out+=String.fromCharCode((ch.charCodeAt(0)-65-s+26)%26+65);
+      else out+=ch;
+    }
+    html+=`<div style="display:flex;gap:12px;padding:6px 10px;border-bottom:1px solid var(--s3);font-family:var(--fm);font-size:.82rem">
+      <span style="color:var(--td);min-width:60px">Shift ${s}:</span><span style="color:var(--cyan)">${out}</span></div>`;
+  }
+  document.getElementById('bfResults').innerHTML=html;
+}
+
+// ══════════════════════════════════════
+// PHISHING
+// ══════════════════════════════════════
+const emails=[
+  {legit:false,from:'security-update@amaz0n-verify.com',to:'you@email.com',date:'Today, 3:14 AM',subj:'⚠️ URGENT: Your account has been compromised!',body:'Dear Valued Customer,<br><br>We have detected suspicious activity on your account. Your account will be <strong>PERMANENTLY DELETED</strong> within 24 hours unless you verify your identity immediately.<br><br><a style="color:var(--cyan)">Click Here to Verify Now →</a><br><br>Failure to act will result in permanent loss of all data.<br><br>Amazon Security Team',flags:['Fake domain (amaz0n-verify.com)','Generic greeting ("Valued Customer")','Urgency and threats','Suspicious link','Sent at 3:14 AM']},
+  {legit:true,from:'noreply@school.edu',to:'student@school.edu',date:'Mon, 9:00 AM',subj:'Reminder: Science Fair projects due Friday',body:'Hi Students,<br><br>This is a reminder that Science Fair project boards are due this Friday, April 18th. Please bring your completed board to the gym by 8:30 AM.<br><br>If you need supplies, see Ms. Johnson in Room 204.<br><br>Thank you,<br>Principal Williams<br>Austin Peace Academy',flags:['Legitimate school domain','Specific names and details','No urgency or threats','No suspicious links']},
+  {legit:false,from:'prince.abubakar@gmail.com',to:'undisclosed-recipients',subj:'You Have Inherited $4.5 Million USD!!!',body:'Dearest Friend,<br><br>I am Prince Abubakar from Nigeria. My late father left $4,500,000 in a security vault. I need your help to transfer this money. You will receive 30% ($1,350,000) for your assistance.<br><br>Please send your full name, address, phone number, and bank account details to proceed.<br><br>God Bless You,<br>Prince Abubakar',flags:['Too good to be true','Asks for bank details','Generic recipient','Grammar issues','Unknown sender']},
+  {legit:true,from:'notifications@github.com',to:'you@email.com',date:'Wed, 2:30 PM',subj:'[GitHub] A new sign-in to your account',body:'Hey there!<br><br>A new sign-in was detected on your GitHub account.<br><br>Device: Chrome on Windows<br>Location: Austin, TX<br>Time: April 9, 2026 2:28 PM<br><br>If this was you, no action is needed. If this wasn\'t you, please secure your account immediately at github.com/settings/security.<br><br>Thanks,<br>The GitHub Team',flags:['Legitimate domain','Specific details about the sign-in','Links to actual github.com','Professional tone']},
+  {legit:false,from:'IT-Department@yourschool-support.net',to:'you@school.edu',date:'Today, 11:45 AM',subj:'MANDATORY: Password Reset Required Today',body:'Dear User,<br><br>Due to a recent security upgrade, ALL students must reset their passwords by end of day today. Please reply to this email with:<br><br>1. Your current username<br>2. Your current password<br>3. Your desired new password<br><br>Failure to comply will result in account lockout.<br><br>IT Department',flags:['Fake domain (yourschool-support.net)','Asks for current password via email','Generic greeting','Urgency','Real IT never asks for passwords via email']},
+  {legit:true,from:'library@school.edu',to:'student@school.edu',date:'Fri, 8:00 AM',subj:'Overdue book reminder',body:'Hi Omar,<br><br>Our records show you have 1 overdue library book:<br><br>"The Giver" by Lois Lowry — Due: April 1<br><br>Please return it to the library at your earliest convenience. No late fees this week!<br><br>Mrs. Chen<br>School Librarian',flags:['Known sender','Specific book title and date','Uses your name','No suspicious requests']}
+];
+let phIdx=0,phSc=0,phTot=0,phMissed=0;
+function loadEmail(){
+  const e=emails[phIdx];
+  document.getElementById('emailFrom').textContent=e.from;
+  document.getElementById('emailTo').textContent=e.to;
+  document.getElementById('emailDate').textContent=e.date;
+  document.getElementById('emailSubject').textContent=e.subj;
+  document.getElementById('emailBody').innerHTML=e.body;
+  document.getElementById('phFb').className='fb';
+}
+function judgeEmail(saidLegit){
+  const e=emails[phIdx];
+  const correct=(saidLegit===e.legit);
+  phTot++;
+  if(correct)phSc++;
+  if(!correct&&!e.legit)phMissed++;
+  const fb=document.getElementById('phFb');
+  fb.className='fb s '+(correct?'ok':'no');
+  let flagList=e.flags.map(f=>'• '+f).join('<br>');
+  fb.innerHTML=correct?`✅ Correct! This was ${e.legit?'a <strong>legitimate</strong>':'a <strong>phishing</strong>'} email.<br><br><strong>Key indicators:</strong><br>${flagList}`
+    :`❌ Incorrect! This was actually ${e.legit?'<strong>legitimate</strong>':'<strong>phishing</strong>'}.<br><br><strong>Key indicators:</strong><br>${flagList}`;
+  document.getElementById('phScore').textContent=phSc;
+  document.getElementById('phTotal').textContent=phTot;
+  document.getElementById('phProg').style.width=(phTot?Math.round(phSc/phTot*100):0)+'%';
+  document.getElementById('phS1').textContent=phTot;
+  document.getElementById('phS2').textContent=phSc;
+  document.getElementById('phS3').textContent=phMissed;
+  document.getElementById('phS4').textContent=phTot?Math.round(phSc/phTot*100)+'%':'--';
+}
+function newPhish(){phIdx=(phIdx+1)%emails.length;loadEmail()}
+
+// ══════════════════════════════════════
+// DATA EXPLORER
+// ══════════════════════════════════════
+let myList=[], myDict={};
+function addToList(){const v=document.getElementById('listInput').value.trim();if(!v)return;myList.push(isNaN(v)?v:parseFloat(v));document.getElementById('listInput').value='';renderList()}
+function clearList(){myList=[];renderList()}
+function renderList(){
+  document.getElementById('listDisplay').textContent=JSON.stringify(myList);
+  const nums=myList.filter(x=>typeof x==='number');
+  let html=`<div class="oi"><div class="lb">Length</div><div class="vl" style="color:var(--blue)">${myList.length}</div></div>`;
+  if(nums.length){
+    const sum=nums.reduce((a,b)=>a+b,0);
+    html+=`<div class="oi"><div class="lb">Sum</div><div class="vl" style="color:var(--green)">${Math.round(sum*100)/100}</div></div>`;
+    html+=`<div class="oi"><div class="lb">Average</div><div class="vl" style="color:var(--cyan)">${Math.round(sum/nums.length*100)/100}</div></div>`;
+    html+=`<div class="oi"><div class="lb">Max</div><div class="vl" style="color:var(--gold)">${Math.max(...nums)}</div></div>`;
+    html+=`<div class="oi"><div class="lb">Min</div><div class="vl" style="color:var(--red)">${Math.min(...nums)}</div></div>`;
+  }
+  document.getElementById('listStats').innerHTML=html;
+}
+function addToDict(){
+  const k=document.getElementById('dictKey').value.trim(),v=document.getElementById('dictVal').value.trim();
+  if(!k)return;myDict[k]=isNaN(v)?v:parseFloat(v);
+  document.getElementById('dictKey').value='';document.getElementById('dictVal').value='';renderDict();
+}
+function clearDict(){myDict={};renderDict()}
+function renderDict(){
+  let html='<span style="color:var(--td)">my_dict = </span>{<br>';
+  Object.entries(myDict).forEach(([k,v])=>{html+=`  <span style="color:var(--gold)">"${k}"</span>: <span style="color:var(--cyan)">${typeof v==='string'?'"'+v+'"':v}</span>,<br>`});
+  html+='}';
+  document.getElementById('dictDisplay').innerHTML='<pre style="margin:0;font-size:.85rem">'+html+'</pre>';
+}
+function runFreq(){
+  const items=document.getElementById('freqInput').value.split(',').map(s=>s.trim()).filter(s=>s);
+  const counts={};items.forEach(s=>{counts[s]=(counts[s]||0)+1});
+  let code='counts = {}\nfor item in data:\n    counts[item] = counts.get(item, 0) + 1\n\n# Result:\n';
+  Object.entries(counts).forEach(([k,v])=>{code+=`# "${k}": ${v}\n`});
+  document.getElementById('freqCode').innerHTML='<pre style="margin:0;color:var(--cyan)">'+code+'</pre>';
+  let bars='';const max=Math.max(...Object.values(counts));
+  Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{
+    bars+=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <span style="min-width:80px;font-size:.85rem;text-align:right">${k}</span>
+      <div style="flex:1;background:var(--s3);border-radius:4px;height:24px;overflow:hidden">
+        <div style="width:${v/max*100}%;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:.75rem;font-weight:700;color:#000">${v}</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('freqResult').innerHTML=bars;
+}
+
+// Data Cleaning
+let cleanArr=["Austin","  austin","AUSTIN ","houston","Houston ","","  HOUSTON","austin","Dallas"," dallas ",""];
+let cleanState=[];
+function resetClean(){cleanState=[...cleanArr];renderClean();document.getElementById('cleanFb').className='fb'}
+function renderClean(){
+  document.getElementById('cleanData').innerHTML=cleanState.map((s,i)=>{
+    const display=s===''?'<span style="color:var(--red)">(empty)</span>':`"<span style="color:var(--cyan)">${s}</span>"`;
+    return `[${i}] ${display}`;
+  }).join('<br>');
+}
+function cleanStep(n){
+  const fb=document.getElementById('cleanFb');
+  if(n===1){cleanState=cleanState.map(s=>s.trim());fb.className='fb s ok';fb.textContent='✅ Stripped extra whitespace from all entries.';}
+  if(n===2){cleanState=cleanState.map(s=>s?s.charAt(0).toUpperCase()+s.slice(1).toLowerCase():s);fb.className='fb s ok';fb.textContent='✅ Fixed capitalization (Title Case).';}
+  if(n===3){cleanState=cleanState.filter(s=>s!=='');fb.className='fb s ok';fb.textContent='✅ Removed '+cleanArr.filter(s=>s.trim()==='').length+' blank entries.';}
+  if(n===4){cleanState=[...new Set(cleanState)];fb.className='fb s ok';fb.textContent='✅ Removed duplicates. '+cleanState.length+' unique cities remain.';}
+  renderClean();
+}
+
+// Statistics
+function calcStats(){
+  const nums=document.getElementById('statInput').value.split(',').map(s=>parseFloat(s.trim())).filter(n=>!isNaN(n));
+  if(!nums.length)return;
+  const sum=nums.reduce((a,b)=>a+b,0);const avg=sum/nums.length;
+  const sorted=[...nums].sort((a,b)=>a-b);
+  const med=sorted.length%2?sorted[Math.floor(sorted.length/2)]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+  const range=sorted[sorted.length-1]-sorted[0];
+  const html=[
+    {l:'Count',v:nums.length,c:'var(--blue)'},{l:'Sum',v:sum,c:'var(--cyan)'},
+    {l:'Mean',v:Math.round(avg*100)/100,c:'var(--green)'},{l:'Median',v:med,c:'var(--purple)'},
+    {l:'Min',v:sorted[0],c:'var(--red)'},{l:'Max',v:sorted[sorted.length-1],c:'var(--gold)'},
+    {l:'Range',v:range,c:'var(--orange)'}
+  ].map(o=>`<div class="oi"><div class="lb">${o.l}</div><div class="vl" style="color:${o.c}">${o.v}</div></div>`).join('');
+  document.getElementById('statResults').innerHTML=html;
+  document.getElementById('statCode').innerHTML=`<pre style="margin:0;color:var(--cyan);font-size:.82rem">data = ${JSON.stringify(nums)}
+print("Mean:", sum(data)/len(data))  # ${Math.round(avg*100)/100}
+print("Count:", len(data))  # ${nums.length}</pre>`;
+}
+
+// Metadata
+function showMeta(){
+  const type=document.getElementById('metaType').value;
+  const info={
+    photo:{data:'Pixel colors (RGB values for each pixel)',meta:'Date taken, GPS location, camera model, aperture, shutter speed, file size, image dimensions, orientation'},
+    doc:{data:'The text content, tables, images inside the document',meta:'Author name, creation date, last modified date, software used (Word, Google Docs), revision count, company name'},
+    music:{data:'Audio waveform data (the actual sound)',meta:'Song title, artist, album, year, genre, track number, duration, bitrate, album art image'},
+    email:{data:'The message text and any attachments',meta:'Sender IP address, timestamps (sent/received), email client used, routing path (which servers it passed through)'},
+    website:{data:'The web page content you see',meta:'Your IP address, browser type, operating system, screen size, cookies, time spent on page, pages visited, referrer URL'}
+  };
+  const i=info[type];
+  document.getElementById('metaData').innerHTML='<p>'+i.data+'</p>';
+  document.getElementById('metaMeta').innerHTML='<p>'+i.meta+'</p>';
+}
+
+// ══════════════════════════════════════
+// GRAPH DETECTIVE
+// ══════════════════════════════════════
+const misleadData=[{l:'2020',v:92},{l:'2021',v:94},{l:'2022',v:95},{l:'2023',v:97},{l:'2024',v:98}];
+function drawMislead(){
+  const yMin=parseInt(document.getElementById('yMinSlider').value);
+  document.getElementById('yMinV').textContent=yMin;
+  const c=document.getElementById('misleadCanvas'),x=c.getContext('2d'),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  const pad={l:80,r:40,t:40,b:50};const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  const yMax=100,bw=pw/misleadData.length*.6,gap=pw/misleadData.length*.4;
+
+  // Grid
+  for(let y=yMin;y<=yMax;y+=2){
+    const py=pad.t+ph-(y-yMin)/(yMax-yMin)*ph;
+    x.strokeStyle='#1b2740';x.lineWidth=.5;x.beginPath();x.moveTo(pad.l,py);x.lineTo(W-pad.r,py);x.stroke();
+    if(y%5===0){x.fillStyle='#7c8db5';x.font='11px "Space Grotesk"';x.textAlign='right';x.fillText(y+'%',pad.l-10,py+4)}
+  }
+
+  // Bars
+  misleadData.forEach((d,i)=>{
+    const bx=pad.l+i*(bw+gap)+gap/2;
+    const h=(d.v-yMin)/(yMax-yMin)*ph;
+    const by=pad.t+ph-h;
+    const g=x.createLinearGradient(0,by,0,pad.t+ph);
+    g.addColorStop(0,'#2d7ff9');g.addColorStop(1,'#2d7ff966');
+    x.fillStyle=g;x.fillRect(bx,by,bw,h);
+    x.fillStyle='#e2e8f0';x.font='bold 14px "IBM Plex Mono"';x.textAlign='center';x.fillText(d.v+'%',bx+bw/2,by-8);
+    x.fillStyle='#94a3b8';x.font='12px "Space Grotesk"';x.fillText(d.l,bx+bw/2,H-pad.b+20);
+  });
+
+  // Title
+  x.fillStyle='#e2e8f0';x.font='bold 14px "Space Grotesk"';x.textAlign='center';
+  x.fillText('Student Graduation Rate',W/2,24);
+
+  // Feedback
+  const fb=document.getElementById('misleadFb');
+  if(yMin>80)fb.innerHTML='🚨 <strong>Very misleading!</strong> Starting at '+yMin+'% makes a 6% difference look enormous. A viewer might think graduation rates doubled!';
+  else if(yMin>50)fb.innerHTML='⚠️ <strong>Somewhat misleading.</strong> Starting at '+yMin+'% exaggerates the differences between years.';
+  else fb.innerHTML='✅ <strong>Honest representation.</strong> Starting near 0% shows the data in proper proportion — the change is real but modest.';
+}
+
+// Correlation vs Causation
+const ccItems=[
+  {text:'Students who wear glasses tend to get higher grades.',ans:'cor',explain:'Correlation — wearing glasses doesn\'t cause better grades. A confounding variable could be that students who read more may need glasses AND study more.'},
+  {text:'Turning the volume knob up makes the music louder.',ans:'cau',explain:'Causation — there is a direct mechanical relationship between the knob position and the volume level.'},
+  {text:'Cities with more police officers have higher crime rates.',ans:'cor',explain:'Correlation — police don\'t cause crime! Cities with more crime hire more police. This is reverse causation.'},
+  {text:'Smoking causes lung cancer.',ans:'cau',explain:'Causation — decades of controlled studies have established a direct biological mechanism linking smoking to lung cancer.'},
+  {text:'Countries that eat more chocolate win more Nobel Prizes.',ans:'cor',explain:'Correlation — this is a real statistical finding, but obviously chocolate doesn\'t cause Nobel Prizes. Wealth is the confounding variable.'},
+  {text:'Dropping a ball causes it to fall to the ground.',ans:'cau',explain:'Causation — gravity directly causes the ball to fall. This is a physical law.'},
+  {text:'People who exercise regularly live longer on average.',ans:'cor',explain:'Correlation (likely some causation, but not proven for individuals) — people who exercise may also eat healthier, have better healthcare access, etc.'},
+  {text:'Pressing the brake pedal stops the car.',ans:'cau',explain:'Causation — there is a direct mechanical link between the pedal and the braking system.'}
+];
+let ccIdx=0,ccSc=0,ccTot=0;
+function buildCC(){
+  ccIdx=0;renderCC();
+}
+function renderCC(){
+  if(ccIdx>=ccItems.length){document.getElementById('ccCards').innerHTML=`<div class="info green"><strong>All done!</strong> Score: ${ccSc}/${ccTot}</div>`;return}
+  const item=ccItems[ccIdx];
+  document.getElementById('ccCards').innerHTML=`
+    <div class="qc" id="ccQ">
+      <div class="qn">Statement ${ccIdx+1} of ${ccItems.length}</div>
+      <div class="qt" style="font-size:1.05rem">"${item.text}"</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" style="flex:1" onclick="ansCC('cor')">↔ Correlation</button>
+        <button class="btn btn-g" style="flex:1" onclick="ansCC('cau')">→ Causation</button>
+      </div>
+      <div class="fb" id="ccFb"></div>
+    </div>`;
+}
+function ansCC(pick){
+  const item=ccItems[ccIdx];ccTot++;
+  const correct=pick===item.ans;if(correct)ccSc++;
+  const fb=document.getElementById('ccFb');
+  fb.className='fb s '+(correct?'ok':'no');
+  fb.innerHTML=(correct?'✅ Correct!':'❌ Incorrect!')+'<br>'+item.explain;
+  setTimeout(()=>{ccIdx++;renderCC()},3000);
+}
+
+// CER Canvas
+function drawCER(){
+  const c=document.getElementById('cerCanvas'),x=c.getContext('2d'),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  const data=[{x:10,y:55},{x:15,y:58},{x:20,y:62},{x:22,y:60},{x:25,y:68},{x:30,y:72},{x:35,y:75},{x:40,y:80},{x:45,y:82},{x:50,y:88},{x:55,y:90},{x:8,y:50},{x:12,y:52}];
+  const pad={l:70,r:30,t:30,b:50},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  // Grid
+  for(let v=0;v<=60;v+=10){const px2=pad.l+v/60*pw;x.strokeStyle='#1b2740';x.lineWidth=.5;x.beginPath();x.moveTo(px2,pad.t);x.lineTo(px2,H-pad.b);x.stroke()}
+  for(let v=40;v<=100;v+=10){const py=pad.t+ph-(v-40)/60*ph;x.strokeStyle='#1b2740';x.lineWidth=.5;x.beginPath();x.moveTo(pad.l,py);x.lineTo(W-pad.r,py);x.stroke();x.fillStyle='#7c8db5';x.font='11px "Space Grotesk"';x.textAlign='right';x.fillText(v+'%',pad.l-10,py+4)}
+  // Labels
+  x.fillStyle='#94a3b8';x.font='12px "Space Grotesk"';x.textAlign='center';
+  x.fillText('Study Time (minutes)',W/2,H-8);
+  x.save();x.translate(14,H/2);x.rotate(-Math.PI/2);x.fillText('Quiz Score (%)',0,0);x.restore();
+  x.fillStyle='#e2e8f0';x.font='bold 13px "Space Grotesk"';x.fillText('Study Time vs Quiz Score',W/2,20);
+  // Points
+  data.forEach(d=>{
+    const px2=pad.l+d.x/60*pw,py=pad.t+ph-(d.y-40)/60*ph;
+    x.fillStyle='#2d7ff9';x.beginPath();x.arc(px2,py,5,0,Math.PI*2);x.fill();
+  });
+}
+function checkCER(){
+  const c=document.getElementById('cerC').value,e=document.getElementById('cerE').value,r=document.getElementById('cerR').value;
+  const fb=document.getElementById('cerFb');
+  let score=0,tips=[];
+  if(c.length>15)score++;else tips.push('Claim needs to describe the overall pattern');
+  if(/\d/.test(e))score++;else tips.push('Evidence should cite specific numbers from the graph');
+  if(e.split(/\d+/).length>=3)score++;else tips.push('Try to cite at least 2 data points');
+  if(r.length>20)score++;else tips.push('Reasoning should explain WHY and note limitations');
+  if(/caus|confound|cannot|association|correlat/i.test(r))score++;else tips.push('Mention whether this shows correlation or causation');
+  fb.className='fb s '+(score>=4?'ok':'no');
+  fb.innerHTML=score>=4?'✅ Strong CER! You cited evidence and noted limitations.'
+    :'⚠️ Your CER could be stronger:<br>• '+tips.join('<br>• ');
+}
+
+// Misleading graph tricks quiz
+function buildTricks(){
+  const qs=[
+    {text:'A bar chart\'s y-axis starts at 94 instead of 0. What\'s the trick?',choices:['Truncated y-axis','Wrong chart type','Cherry-picked time range','Missing labels'],answer:0},
+    {text:'A "crime is rising fast" chart only shows 3 months of data. What\'s the trick?',choices:['Truncated y-axis','Dual y-axes','Cherry-picked time range','3D distortion'],answer:2},
+    {text:'A chart compares ice cream sales and drownings on two different y-axes, making them appear related. What\'s the trick?',choices:['Missing labels','Dual y-axes (misleading correlation)','Wrong chart type','Truncated y-axis'],answer:1},
+    {text:'A graph shows raw counts (School A: 50 incidents, School B: 10) without mentioning School A has 5x more students. What\'s missing?',choices:['Axis labels','Context (rates vs counts)','Title','Grid lines'],answer:1},
+  ];
+  buildMC2('trickQ',qs);
+}
+
+// ══════════════════════════════════════
+// PII
+// ══════════════════════════════════════
+const piiItems=[
+  {item:'Full name',ans:'pii',explain:'Can directly identify a person.'},{item:'Shoe size',ans:'not',explain:'Not enough to identify someone alone.'},{item:'Home address',ans:'pii',explain:'Directly linked to a specific person/family.'},
+  {item:'"8th grade" (by itself)',ans:'not',explain:'Too broad — millions of 8th graders exist.'},{item:'Phone number',ans:'pii',explain:'Directly linked to an individual.'},{item:'Photo of your face',ans:'pii',explain:'Biometric data — can identify you.'},
+  {item:'Favorite color',ans:'not',explain:'Not identifying on its own.'},{item:'Location history (GPS)',ans:'pii',explain:'Can reveal home, school, and daily patterns.'},{item:'School + Grade + Teacher',ans:'dep',explain:'Combined, these could narrow down to a specific student.'},
+  {item:'Email address',ans:'pii',explain:'Often contains your name and is unique to you.'},{item:'IP address',ans:'dep',explain:'Can sometimes identify a household but not always a specific person.'},{item:'Medical records',ans:'pii',explain:'Highly sensitive personal information.'}
+];
+let piiIdx=0;
+function buildPII(){piiIdx=0;renderPII();buildBreach()}
+function renderPII(){
+  if(piiIdx>=piiItems.length){document.getElementById('piiCards').innerHTML=`<div class="info green"><strong>All done!</strong> Great job classifying PII.</div>`;return}
+  const item=piiItems[piiIdx];
+  document.getElementById('piiCards').innerHTML=`
+    <div class="qc"><div class="qn">Item ${piiIdx+1} of ${piiItems.length}</div>
+    <div class="qt" style="font-size:1.1rem;font-weight:700">"${item.item}"</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-r" style="flex:1" onclick="ansPII('pii')">🔴 PII</button>
+      <button class="btn btn-g" style="flex:1" onclick="ansPII('not')">🟢 Not PII</button>
+      <button class="btn btn-o" style="flex:1" onclick="ansPII('dep')">🟡 Depends</button>
+    </div>
+    <div class="fb" id="piiFb"></div></div>`;
+}
+function ansPII(pick){
+  const item=piiItems[piiIdx];
+  const fb=document.getElementById('piiFb');
+  fb.className='fb s '+(pick===item.ans?'ok':'no');
+  fb.innerHTML=(pick===item.ans?'✅ Correct!':'❌ Answer: '+(item.ans==='pii'?'PII':item.ans==='not'?'Not PII':'Depends'))+'<br>'+item.explain;
+  setTimeout(()=>{piiIdx++;renderPII()},2500);
+}
+function buildBreach(){
+  const scenarios=[
+    {desc:'A fitness app database is leaked containing: usernames, email addresses, workout logs, and GPS running routes.',risk:'HIGH',why:'GPS routes reveal home locations and daily patterns. Combined with email, attackers can target individuals.'},
+    {desc:'An online quiz site leaks: usernames and quiz scores (no real names or emails).',risk:'LOW',why:'Without real names or contact info, usernames alone are hard to link to real people.'},
+    {desc:'A school database leaks: student names, grades, home addresses, parent names, and Social Security numbers.',risk:'CRITICAL',why:'SSNs enable identity theft. Combined with addresses and names, this is a complete identity package.'}
+  ];
+  const s=scenarios[Math.floor(Math.random()*scenarios.length)];
+  document.getElementById('breachScenario').innerHTML=`
+    <div class="info red" style="margin-bottom:10px"><p>${s.desc}</p></div>
+    <details style="cursor:pointer;font-size:.9rem"><summary style="font-weight:700;color:var(--cyan)">Click to see risk assessment</summary>
+    <div style="margin-top:8px"><span class="tag ${s.risk==='CRITICAL'?'tag-r':s.risk==='HIGH'?'tag-o':'tag-g'}">${s.risk} Risk</span><p style="margin-top:6px">${s.why}</p></div></details>`;
+}
+
+// ══════════════════════════════════════
+// QUIZ ENGINE
+// ══════════════════════════════════════
+let qzSc=0,qzTot=0;
+function uQz(){document.getElementById('qzSc').textContent=qzSc;document.getElementById('qzTot').textContent=qzTot;document.getElementById('qzPr').style.width=(qzTot?Math.round(qzSc/qzTot*100):0)+'%'}
+function buildMC2(ctr,qs){
+  let html='';
+  qs.forEach((q,i)=>{const qid=ctr+i;
+    html+=`<div class="qc" id="${qid}"><div class="qn">Question ${i+1}</div><div class="qt">${q.text}</div>
+    <div class="ch">${q.choices.map((c,j)=>`<button class="cb" onclick="pickQ('${qid}',${j},${q.answer})">${c}</button>`).join('')}</div>
+    <div class="fb" id="${qid}-fb"></div></div>`;
+  });
+  document.getElementById(ctr).innerHTML=html;
+}
+function pickQ(qid,pick,ans){
+  const card=document.getElementById(qid);if(card.dataset.done)return;card.dataset.done='1';qzTot++;
+  const btns=card.querySelectorAll('.cb');btns[ans].classList.add('rt');
+  const fb=document.getElementById(qid+'-fb');
+  if(pick===ans){qzSc++;fb.className='fb s ok';fb.textContent='✅ Correct!';card.classList.add('ok')}
+  else{btns[pick].classList.add('wg');fb.className='fb s no';fb.innerHTML='❌ Incorrect.';card.classList.add('no')}
+  uQz();
+}
+
+function buildQuiz(){
+  qzSc=0;qzTot=0;uQz();
+  buildMC2('qz-cyber',[
+    {text:'What does the "C" in CIA Triad stand for?',choices:['Computer','Confidentiality','Cipher','Code'],answer:1},
+    {text:'Which type of malware locks your files and demands payment?',choices:['Virus','Spyware','Ransomware','Worm'],answer:2},
+    {text:'What is social engineering?',choices:['Writing code','Manipulating people to reveal info','Building websites','Installing software'],answer:1},
+    {text:'A DDoS attack primarily violates which part of the CIA Triad?',choices:['Confidentiality','Integrity','Availability','All three equally'],answer:2},
+    {text:'Which is the BEST password?',choices:['password123','MyBirthday2010','T!g3r&Pr1nc3ss#2025','qwerty'],answer:2},
+    {text:'2FA requires:',choices:['Two passwords','Something you know + something you have','Two email addresses','Two usernames'],answer:1},
+    {text:'What does encryption do?',choices:['Deletes data','Scrambles data so only authorized users can read it','Speeds up the internet','Creates backups'],answer:1},
+    {text:'Which is NOT a type of malware?',choices:['Virus','Firewall','Worm','Ransomware'],answer:1},
+  ]);
+  buildMC2('qz-data',[
+    {text:'When should you use a list instead of a dictionary?',choices:['When order matters','When you need key-value pairs','When data is unstructured','When data is visual'],answer:0},
+    {text:'What does <code>len(my_list)</code> return?',choices:['The last item','The sum of all items','The number of items','The first item'],answer:2},
+    {text:'What is data cleaning?',choices:['Deleting all data','Making data uniform without changing meaning','Adding new data','Visualizing data'],answer:1},
+    {text:'What is metadata?',choices:['Fake data','Data about data','Encrypted data','Deleted data'],answer:1},
+    {text:'Which is an example of an aggregate?',choices:['A single student\'s test score','The class average','One person\'s name','A raw data file'],answer:1},
+    {text:'What does <code>.strip()</code> do in Python?',choices:['Deletes the string','Removes extra whitespace','Converts to uppercase','Counts characters'],answer:1},
+  ]);
+  buildMC2('qz-interp',[
+    {text:'"Students who eat breakfast score higher on tests." This is an example of:',choices:['Causation','Correlation','Neither','Both'],answer:1},
+    {text:'A confounding variable is:',choices:['A variable you forgot to measure','A hidden variable that affects both measured variables','A coding error','An outlier'],answer:1},
+    {text:'A bar chart y-axis starting at 90 instead of 0 is an example of:',choices:['Good practice','Truncated axis (misleading)','Cherry-picked data','Correct scaling'],answer:1},
+    {text:'CER stands for:',choices:['Code-Execute-Return','Claim-Evidence-Reasoning','Calculate-Evaluate-Report','Cause-Effect-Result'],answer:1},
+    {text:'Which chart type is best for showing how a variable changes over time?',choices:['Pie chart','Bar chart','Line chart','Scatter plot'],answer:2},
+    {text:'To prove causation, you need:',choices:['A large sample','A controlled experiment','A good graph','Correlation data only'],answer:1},
+  ]);
+  buildMC2('qz-priv',[
+    {text:'Which is PII?',choices:['Favorite color','Phone number','Shoe size','Favorite game'],answer:1},
+    {text:'Anonymizing data means:',choices:['Encrypting it','Removing/replacing identifying details','Making it public','Adding more details'],answer:1},
+    {text:'Which is the BEST practice when collecting data?',choices:['Collect as much as possible','Collect only what you need','Never collect any data','Share everything publicly'],answer:1},
+    {text:'A photo\'s metadata might include:',choices:['The image pixels only','GPS location and date taken','The photographer\'s opinion','Nothing extra'],answer:1},
+    {text:'Why is combining multiple pieces of non-PII data risky?',choices:['It makes data smaller','Combined data could identify a specific person','It slows computers','It has no risk'],answer:1},
+    {text:'Aggregated data is safer because:',choices:['It shows individual records','It summarizes patterns without identifying individuals','It is encrypted','It is deleted'],answer:1},
+  ]);
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+window.addEventListener('load',()=>{
+  drawCIA();
+  runCipher();
+  newCipherCh();
+  loadEmail();
+  renderList();renderDict();runFreq();
+  resetClean();showMeta();
+  drawMislead();buildTricks();buildCC();drawCER();
+  buildPII();
+  buildQuiz();
+  calcStats();
+});
+</script>
+</body>
+</html>
